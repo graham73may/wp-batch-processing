@@ -1,7 +1,7 @@
 <?php
 
-if (!defined('ABSPATH')) {
-	die('Direct access is not allowed.');
+if ( ! defined( 'ABSPATH' ) ) {
+	die( 'Direct access is not allowed.' );
 }
 
 /**
@@ -25,22 +25,21 @@ class WP_Batch_Processor_CLI_Command extends WP_CLI_Command {
 		list( $batch_id ) = $args;
 		do_action( 'wp_batch_processing_init' );
 
-		$batch = WP_Batch_Processor::get_instance()->get_batch($batch_id);
-		if ( !$batch ) {
+		$batch = WP_Batch_Processor::get_instance()->get_batch( $batch_id );
+		if ( ! $batch ) {
 			WP_CLI::error( "Batch with ID '{$batch_id}' not found." );
 			return;
 		}
 
 		WP_CLI::log( "Starting processing batch: {$batch_id} with {$batch->get_items_count()} items" );
 
-		$batch_items = $batch->get_all_items();
-		$progress = WP_CLI\Utils\make_progress_bar( "Processing batch items", $batch->get_items_count() );
+		$progress = WP_CLI\Utils\make_progress_bar( 'Processing batch items', $batch->get_items_count() );
 
 		/** @var WP_Batch_Item $item */
-		foreach ( $batch_items as $item ) {
+		foreach ( $batch->items as $item ) {
 			// Process each item in the batch.
 			try {
-				if ( !$batch->is_processed( $item ) ) {
+				if ( ! $batch->is_processed( $item ) ) {
 					$batch->process( $item );
 					$batch->mark_as_processed( $item->id );
 				}
