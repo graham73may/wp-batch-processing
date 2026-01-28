@@ -27,7 +27,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once 'includes/class-wp-cli.php';
 
 	$wp_cli_command = new WP_Batch_Processor_CLI_Command();
-	WP_CLI::add_command( 'batch_process', $wp_cli_command );
+	WP_CLI::add_command( 'batch-process', $wp_cli_command );
 }
 
 if ( ! is_admin() ) {
@@ -46,4 +46,3 @@ WP_Batch_Processor::boot();
 
 // Examples
 // require_once 'examples/class-example-batch.php';
-
